@@ -126,7 +126,10 @@ function App() {
                 <div className="gallery-paragraph style-paragraph">
                   Our second project was for an Erykah Badu x The Alchemist live show hosted by NTS.
                 </div>
-                <MediaImage src="/nts-flyer.jpg" alt="NTS Flyer" className="gallery-square" style={{ objectPosition: 'top' }} />
+                <MediaImage src="/nts-1.jpg" alt="Erykah Badu x The Alchemist NTS Live 1" className="gallery-landscape" />
+                <MediaImage src="/nts-2.jpg" alt="Erykah Badu x The Alchemist NTS Live 2" className="gallery-landscape" />
+                <MediaImage src="/nts-3.jpg" alt="Erykah Badu x The Alchemist NTS Live 3" className="gallery-landscape" style={{ objectPosition: 'top' }} />
+                <MediaImage src="/nts-4.jpg" alt="Erykah Badu x The Alchemist NTS Live 4" className="gallery-landscape" style={{ objectPosition: 'top' }} />
               </div>
             </div>
           </div>
