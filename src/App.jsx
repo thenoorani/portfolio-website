@@ -403,7 +403,29 @@ function App() {
                 <MediaPdf src="/dissertation.pdf" thumbnailSrc="/dissertation-thumb.jpg" alt="Dissertation Document" className="gallery-square" />
               </div>
               <div className="gallery-scroll">
-                <div className="gallery-paragraph style-paragraph"></div>
+                <div className="gallery-paragraph style-paragraph">
+                  Built in 1902 for London's tramways, Greenwich Power Station is one of the city's earliest monumental steel frames. Rather than treating the derelict turbine hall as a shell to infill, I stripped later accretions, glazed the roof with operable louvres, converted the overhead coal bunkers into a public library, and hung three housing blocks from the frame.
+                </div>
+                <MediaImage src="/greenwich-1.png" alt="Greenwich Power Station Proposal Overview in Context" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/greenwich-2.jpg" alt="Greenwich Power Station External Additions Axonometric" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Suspending the housing high within the nave preserves the industrial sublime of the exposed steel hall below. Because natural light enters primarily from above, a solar radiation study drove the stepped terrace massing and curved skylight scoops across three residential typologies, ranging from shared flats to double-height family duplexes.
+                </div>
+                <MediaImage src="/greenwich-3.png" alt="Solar Exposure Massing Optimization Sequence" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/greenwich-4.png" alt="Suspended Housing Module Axonometric" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/greenwich-5.png" alt="Unit Type 2 Flat-Share Plan and Sections" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+              </div>
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  Tectonically, lightweight timber-lined living spaces and operable electrochromic skylight scoops sit within an exposed steel cradle. Gravity loads step through a five-stage hierarchy: 3 m C16 timber joists bear onto 8 m S275 secondary beams, 2D transfer frames, and 24 m primary trusses spanning directly between the 1902 riveted columns.
+                </div>
+                <MediaImage src="/greenwich-6.jpg" alt="Housing Module Tectonic Construction and Skylight Section" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/greenwich-7.jpg" alt="Five-Stage Structural Hierarchy and Engine Room Frame" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  To design the 24 m primary suspension trusses, I used graphic statics to equilibrate internal forces into a fan-shaped profile. Constraining the reciprocal force polygon to a circular arc locked constant tension along the bottom chord—allowing a uniform steel section—before mapping structural weight from 9.83 kN down to 3.47 kN against depth.
+                </div>
+                <MediaImage src="/greenwich-8.jpg" alt="Graphic Statics Form-Finding Sequence" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/greenwich-9.png" alt="Constant-Tension Truss Geometry, Circular Force Polygon and Weight-to-Depth Curve" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
               </div>
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
