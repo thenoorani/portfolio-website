@@ -445,7 +445,7 @@ function App() {
           </div>
 
           <div className="cv-grid">
-            <div className="style-date">2014</div>
+            <div className="style-date">2014 –<br/>2018</div>
             <div>
               <div className="style-role-title">GCSE & A-LEVEL</div>
               <div className="style-employee">University College School (UCS)</div>
@@ -460,6 +460,17 @@ function App() {
                 <MediaImage src="/fruitbowl-4.jpg" alt="Fruit Bowl Finished Three Quarter View" className="gallery-square" />
                 <MediaImage src="/fruitbowl-5.jpg" alt="Fruit Bowl Elastic Aperture Stretch" className="gallery-square" />
                 <MediaImage src="/fruitbowl-6.jpg" alt="Fruit Bowl Shaking Sequence" className="gallery-landscape" style={{ flex: '0 0 1110px', width: '1110px', height: '278px' }} />
+              </div>
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  For an experiment in lost-foam metal casting, I generated a faceted bowl in OpenSCAD and CNC-milled the pattern from polystyrene foam in two halves. Glued together, packed in foundry sand, and poured in molten aluminium, the finished casting preserves the fine texture of both the CNC toolpaths and the foam grain.
+                </div>
+                <MediaImage src="/castbowl-6.jpg" alt="White Prototype and Cast Aluminium Bowl Comparison" className="gallery-landscape" />
+                <MediaImage src="/castbowl-5.jpg" alt="Cast Aluminium Bowl Faceted Surface Texture" className="gallery-square" />
+                <MediaImage src="/castbowl-4.jpg" alt="Cast Aluminium Bowl in Foundry Sand Flask" className="gallery-square" />
+                <MediaImage src="/castbowl-3.jpg" alt="Two Part Polystyrene Foam Pattern Assembled" className="gallery-square" />
+                <MediaImage src="/castbowl-2.jpg" alt="CNC Milled Polystyrene Foam Pattern Interior" className="gallery-square" />
+                <MediaImage src="/castbowl-1.png" alt="Cast Aluminium Bowl OpenSCAD Profile Render" className="gallery-square" />
               </div>
             </div>
           </div>
