@@ -374,13 +374,28 @@ function App() {
                   Throughout my architectural education I gravitated towards computational tools and programatic problem solving over traditional design methods. This culminated in my final year dissertation in which I used advanced numerical simulations to predict failure in epoxy-tied pre-tensioned structures under thermal stress.
                 </div>
                 <MediaPdf src="/dissertation.pdf" thumbnailSrc="/dissertation-thumb.jpg" alt="Dissertation Document" className="gallery-square" />
-                <div className="gallery-paragraph style-paragraph">
-                  In an early design project I prototyped accross hardware and software, exploring primitive computer vision algorithms. I had been briefed to create a visual representation of an enviromental phemonema at a site. I ended up building an array of windcatchers, tracking them from above and ploting the resultant movements.
-                </div>
-                <MediaVideo src="/surf-features.mov" className="gallery-landscape" style={{ objectFit: 'contain' }} />
                 <MediaImage src="/uni-1.jpg" alt="University Installation Structure" className="gallery-square" style={{ filter: 'grayscale(100%)' }} />
                 <MediaImage src="/uni-2.jpg" alt="Installation Motor Detail" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
                 <MediaImage src="/uni-3.jpg" alt="Installation Interaction" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
+              </div>
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  For 'Movements in the Atmosphere', I was briefed to translate an environmental phenomenon at Bow Creek Ecology Park into an architectural drawing. Rather than plotting synthetic airflow simulations, I recorded a three-second wind gust across six suspended markers and tested four parametric botanical glyphs to plot its turbulence at 1:1 scale.
+                </div>
+                <MediaImage src="/atmosphere-7.png" alt="Movements in the Atmosphere 1:1 Final Print" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/atmosphere-6.png" alt="Parametric Botanical Marker Comparison" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Developed from hand-drawn kinematic studies, each glyph encodes speed and turning curvature within velocity-aligned frames layered across time. To capture trajectories in millimetres, I filmed six 10 mm red spheres from directly above at 30 fps, isolating the red channel in MATLAB with Hungarian assignment across 91 consecutive frames.
+                </div>
+                <MediaImage src="/atmosphere-5.png" alt="Kinematic Notation Hand Sketches" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/atmosphere-4.png" alt="Overhead Wind Catcher Recording and Sub-Pixel Tracking" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  The overhead rig and flexible wind catchers evolved through folded membranes, 3D-printed vanes, CFD wake studies, and early MATLAB SURF feature-matching tests that proved brittle against coarse site textures. Inspired by the dancing plastic bag in 'American Beauty', the instrument made Bow Creek's invisible industrial eddies legible on paper.
+                </div>
+                <MediaImage src="/atmosphere-3.png" alt="Field Tripod Apparatus and Wind Catcher Prototypes" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaVideo src="/surf-features.mov" className="gallery-landscape" style={{ objectFit: 'contain' }} />
+                <MediaImage src="/atmosphere-2.png" alt="American Beauty Plastic Bag Wind Study" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/atmosphere-1.png" alt="Historical Ordnance Survey Map of Bow Creek Peninsula" className="gallery-square" />
               </div>
             </div>
           </div>
