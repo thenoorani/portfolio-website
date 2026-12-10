@@ -249,6 +249,31 @@ function App() {
           </div>
 
           <div className="cv-grid">
+            <div className="style-date">Dec 2026</div>
+            <div>
+              <div className="style-role-title">Silhouette Puppet Rig</div>
+              <div className="style-employee">Study</div>
+
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  A small study testing whether a single flat silhouette can be turned into a prompt-driven animated puppet without losing fine contour detail. Rather than passing frames through video diffusion—which softens horns, hair slits, cuffs, and toes—I segmented the figure into a 26-part cut-out rig with a 10-segment whip.
+                </div>
+                <MediaImage src="/silhouette-puppet-1.png" alt="Source Silhouette and 26-Part Rig Skeleton" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/silhouette-puppet-2.png" alt="Exploded 26-Part Rig With Joint Pivots" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Movement is driven by a hybrid motion specification combining forward-kinematic upper-body poses, analytical two-bone leg IK to keep planted feet locked to the floor, and a 240 Hz tapered-mass Verlet solver with floor collision so the whip smacks flat and settles naturally back into a vertical gravity hang.
+                </div>
+                <MediaImage src="/silhouette-puppet-3.png" alt="Overhead Wind-Up and 210 Degree Sub-Frame Shutter Comparison" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Integrating sub-frame poses across a 210° virtual shutter produced smooth whip blur while keeping stationary limbs sharp. Even after removing procedural joint bridges and recentering pivots, however, cut-out seams at the shoulder and elbow remain legible at extreme angles—leaving this as an exploratory study with an imperfect outcome.
+                </div>
+                <MediaImage src="/silhouette-puppet-4.png" alt="High-Magnification Joint Legibility Inspection" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaVideo src="/silhouette-puppet-5.mp4" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+              </div>
+            </div>
+          </div>
+
+          <div className="cv-grid">
             <div className="style-date">April 2026</div>
             <div>
               <div className="style-role-title">Ismaili Ancestors</div>
