@@ -1,14 +1,90 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+
+const getViewportRect = () => {
+  if (typeof window === 'undefined') {
+    return { top: 0, left: 0, width: 1366, height: 900, scale: 1 };
+  }
+  const vv = window.visualViewport;
+  if (vv) {
+    return {
+      top: vv.offsetTop,
+      left: vv.offsetLeft,
+      width: vv.width,
+      height: vv.height,
+      scale: vv.scale || 1,
+    };
+  }
+  return {
+    top: 0,
+    left: 0,
+    width: window.innerWidth,
+    height: window.innerHeight,
+    scale: 1,
+  };
+};
 
 function App() {
   const [fullScreenMedia, setFullScreenMedia] = useState(null);
+  const [modalViewport, setModalViewport] = useState(() => ({
+    ...getViewportRect(),
+    baseScale: 1,
+  }));
+
+  const openFullScreen = (src, filter = null) => {
+    const rect = getViewportRect();
+    setModalViewport({ ...rect, baseScale: rect.scale });
+    setFullScreenMedia({ src, filter });
+  };
+
+  useEffect(() => {
+    if (!fullScreenMedia) return;
+
+    const syncViewport = () => {
+      const rect = getViewportRect();
+      setModalViewport((prev) => {
+        const baseScale = prev?.baseScale || rect.scale;
+        if (rect.scale > baseScale * 1.02) {
+          return prev;
+        }
+        return { ...rect, baseScale: Math.min(baseScale, rect.scale) };
+      });
+    };
+
+    const handleOrientation = () => {
+      setTimeout(() => {
+        const rect = getViewportRect();
+        setModalViewport({ ...rect, baseScale: rect.scale });
+      }, 100);
+    };
+
+    const vv = window.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', syncViewport);
+      vv.addEventListener('scroll', syncViewport);
+    }
+    window.addEventListener('resize', syncViewport);
+    window.addEventListener('scroll', syncViewport, { passive: true });
+    window.addEventListener('orientationchange', handleOrientation);
+
+    return () => {
+      if (vv) {
+        vv.removeEventListener('resize', syncViewport);
+        vv.removeEventListener('scroll', syncViewport);
+      }
+      window.removeEventListener('resize', syncViewport);
+      window.removeEventListener('scroll', syncViewport);
+      window.removeEventListener('orientationchange', handleOrientation);
+    };
+  }, [fullScreenMedia]);
+
+  const uiScale = 1 / Math.max(0.25, modalViewport.scale || 1);
 
   const MediaImage = ({ src, alt, className, style }) => (
     <img 
       src={src} 
       alt={alt} 
       className={className} 
-      onClick={() => setFullScreenMedia(src)}
+      onClick={() => openFullScreen(src, style?.filter)}
       style={{ cursor: 'zoom-in', ...style }}
     />
   );
@@ -21,13 +97,13 @@ function App() {
       loop 
       muted 
       playsInline 
-      onClick={() => setFullScreenMedia(src)}
+      onClick={() => openFullScreen(src, style?.filter)}
       style={{ cursor: 'zoom-in', objectFit: 'cover', ...style }}
     />
   );
 
   const MediaPdf = ({ src, thumbnailSrc, alt, className, style, imgStyle }) => (
-    <div className={className} style={{ position: 'relative', cursor: 'zoom-in', overflow: 'hidden', ...style }} onClick={() => setFullScreenMedia(src)}>
+    <div className={className} style={{ position: 'relative', cursor: 'zoom-in', overflow: 'hidden', ...style }} onClick={() => openFullScreen(src)}>
       <img src={thumbnailSrc} alt={alt} style={{ width: '100%', height: 'auto', display: 'block', ...imgStyle }} />
     </div>
   );
@@ -448,11 +524,14 @@ function App() {
                 <MediaImage src="/atmosphere-1.png" alt="Historical Ordnance Survey Map of Bow Creek Peninsula" className="gallery-square" />
               </div>
               <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  Built during my first year at university, 'Heavy Metal' was a collaborative 1:1 design-and-build pavilion tuned to a major pentatonic scale. Part spatial boundary and part acoustic instrument, its dense array of skewed steel tubes combined motorised beaters with direct hand play to draw visitors in.
+                </div>
                 <MediaImage src="/uni-1.jpg" alt="Heavy Metal Pavilion Structure" className="gallery-square" style={{ filter: 'grayscale(100%)' }} />
                 <MediaImage src="/uni-2.jpg" alt="Motorized Beater Detail" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
                 <MediaImage src="/uni-3.jpg" alt="Pavilion Interaction" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
                 <div className="gallery-paragraph style-paragraph">
-                  Heavy Metal is a playable steel pavilion tuned to a major pentatonic scale. In a standard ruled surface, varying member angles stretches member lengths. Here, acoustics inverted the parametric problem: each tubular bell required a fixed resonant length and fixed nodal bolt points, forcing the primary frame to absorb all geometric variation.
+                  In a standard ruled surface, varying member angles stretches member lengths. Here, acoustics inverted the parametric problem: each tubular bell required a fixed resonant length and fixed nodal bolt points, forcing the primary frame to absorb all geometric variation.
                 </div>
                 <MediaImage src="/heavy-metal-1-acoustics-frame.png" alt="Acoustic Invariants and Zig-Zag Frame" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
                 <div className="gallery-paragraph style-paragraph">
@@ -507,40 +586,66 @@ function App() {
           className="fullscreen-modal" 
           onClick={() => setFullScreenMedia(null)}
           style={{
-            position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
-            backgroundColor: 'rgba(255, 255, 255, 0.95)', zIndex: 9999,
-            display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'zoom-out'
+            position: 'fixed',
+            top: modalViewport.top,
+            left: modalViewport.left,
+            width: modalViewport.width,
+            height: modalViewport.height,
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            zIndex: 9999,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            cursor: 'zoom-out',
           }}
         >
           <div 
-            style={{ position: 'absolute', top: '20px', right: '30px', color: 'black', fontSize: '40px', cursor: 'pointer', zIndex: 10000 }}
+            style={{
+              position: 'absolute',
+              top: 20 * uiScale,
+              right: 30 * uiScale,
+              color: 'black',
+              fontSize: 40 * uiScale,
+              lineHeight: 1,
+              cursor: 'pointer',
+              zIndex: 10000,
+            }}
             onClick={(e) => { e.stopPropagation(); setFullScreenMedia(null); }}
           >
             &times;
           </div>
-          {fullScreenMedia.endsWith('.mov') || fullScreenMedia.endsWith('.mp4') ? (
+          {fullScreenMedia.src.endsWith('.mov') || fullScreenMedia.src.endsWith('.mp4') ? (
             <video 
-              src={fullScreenMedia} 
+              src={fullScreenMedia.src} 
               autoPlay 
               loop 
               muted 
               playsInline 
-              style={{ maxWidth: '90vw', maxHeight: '90vh' }} 
+              style={{
+                maxWidth: '90%',
+                maxHeight: '90%',
+                ...(fullScreenMedia.filter ? { filter: fullScreenMedia.filter } : {}),
+              }} 
               onClick={(e) => e.stopPropagation()}
               controls
             />
-          ) : fullScreenMedia.endsWith('.pdf') ? (
+          ) : fullScreenMedia.src.endsWith('.pdf') ? (
             <iframe 
-              src={fullScreenMedia} 
+              src={fullScreenMedia.src} 
               title="PDF Document"
-              style={{ width: '90vw', height: '90vh', border: 'none' }} 
+              style={{ width: '90%', height: '90%', border: 'none' }} 
               onClick={(e) => e.stopPropagation()}
             />
           ) : (
             <img 
-              src={fullScreenMedia} 
+              src={fullScreenMedia.src} 
               alt="Fullscreen view" 
-              style={{ maxWidth: '90vw', maxHeight: '90vh', objectFit: 'contain' }} 
+              style={{
+                maxWidth: '90%',
+                maxHeight: '90%',
+                objectFit: 'contain',
+                ...(fullScreenMedia.filter ? { filter: fullScreenMedia.filter } : {}),
+              }} 
             />
           )}
         </div>
