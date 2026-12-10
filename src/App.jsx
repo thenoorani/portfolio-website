@@ -374,9 +374,9 @@ function App() {
                   Throughout my architectural education I gravitated towards computational tools and programatic problem solving over traditional design methods. This culminated in my final year dissertation in which I used advanced numerical simulations to predict failure in epoxy-tied pre-tensioned structures under thermal stress.
                 </div>
                 <MediaPdf src="/dissertation.pdf" thumbnailSrc="/dissertation-thumb.jpg" alt="Dissertation Document" className="gallery-square" />
-                <MediaImage src="/uni-1.jpg" alt="University Installation Structure" className="gallery-square" style={{ filter: 'grayscale(100%)' }} />
-                <MediaImage src="/uni-2.jpg" alt="Installation Motor Detail" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
-                <MediaImage src="/uni-3.jpg" alt="Installation Interaction" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
+              </div>
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph"></div>
               </div>
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
@@ -396,6 +396,35 @@ function App() {
                 <MediaVideo src="/surf-features.mov" className="gallery-landscape" style={{ objectFit: 'contain' }} />
                 <MediaImage src="/atmosphere-2.png" alt="American Beauty Plastic Bag Wind Study" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
                 <MediaImage src="/atmosphere-1.png" alt="Historical Ordnance Survey Map of Bow Creek Peninsula" className="gallery-square" />
+              </div>
+              <div className="gallery-scroll">
+                <MediaImage src="/uni-1.jpg" alt="Heavy Metal Pavilion Structure" className="gallery-square" style={{ filter: 'grayscale(100%)' }} />
+                <MediaImage src="/uni-2.jpg" alt="Motorized Beater Detail" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
+                <MediaImage src="/uni-3.jpg" alt="Pavilion Interaction" className="gallery-landscape" style={{ filter: 'grayscale(100%)' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Heavy Metal is a playable steel pavilion tuned to a major pentatonic scale. In a standard ruled surface, varying member angles stretches member lengths. Here, acoustics inverted the parametric problem: each tubular bell required a fixed resonant length and fixed nodal bolt points, forcing the primary frame to absorb all geometric variation.
+                </div>
+                <MediaImage src="/heavy-metal-1-acoustics-frame.png" alt="Acoustic Invariants and Zig-Zag Frame" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Rather than relying on an iterative physics solver, I positioned each skewed bell constructively in Grasshopper. A circle of exact span radius R, tilted by a per-note rotation angle at the top bar, intersects the bottom-rail plane. Projecting parallel to the top bar onto the zig-zag rail locks both anchors while keeping the 3D span invariant.
+                </div>
+                <MediaImage src="/heavy-metal-2-circle-solver.png" alt="Constructive Circle-Plane Intersection" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  To prevent physical collisions, each bell axis is offset normal to the frame by the combined pipe radii plus a 20 mm shadow gap, then extended by its nodal overhangs. Boolean intersections generate custom spacer sleeves and pilot drill holes at each skewed joint, while mirror and 180-degree rotational symmetry populate the hyperbolic array.
+                </div>
+                <MediaImage src="/heavy-metal-3-offset-assembly.png" alt="Normal Offset, Spacer Joint and Hyperbolic Array" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+              </div>
+            </div>
+          </div>
+
+          <div className="cv-grid">
+            <div className="style-date"></div>
+            <div>
+              <div className="style-role-title">GCSE & A-LEVEL</div>
+              <div className="style-employee">University College School (UCS)</div>
+              
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph"></div>
               </div>
             </div>
           </div>
