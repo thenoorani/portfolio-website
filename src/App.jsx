@@ -470,7 +470,33 @@ function App() {
                 <div className="gallery-paragraph style-paragraph">
                   Once that perspective was established one would impose rigorous logical constraints, formalise the messy problem space, and build a structural argument to defend the final proposal.
                 </div>
-                <MediaImage src="/bartlett-section.jpg" alt="Architecture Section" className="gallery-landscape" />
+              </div>
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  Chalcots Estate comprises five 23-storey towers designed by Dennis Lennon & Partners in 1968 under Parker Morris standards, totalling 711 flats. Following the 2017 Grenfell tragedy, unsafe PFI overcladding was stripped from the facades, leaving residents behind temporary coverings. Rather than demolish or merely re-clad, this project retains the durable concrete structure and addresses both thermal performance and social isolation.
+                </div>
+                <MediaImage src="/chalcots-1.jpg" alt="Chalcots Estate Social Condenser Perspective Section" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/chalcots-2.png" alt="Primrose Hill Skyline Vista and Bray Tower Context" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/chalcots-3.png" alt="Existing Bray Tower Measured Survey Drawings" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-4.png" alt="Existing 1968 Parker Morris Plans and Resident Portraits" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-5.png" alt="Chalcots Estate Retrofit Skyline Collage" className="gallery-square" />
+                <MediaImage src="/chalcots-6.jpg" alt="Living Room in the Sky Physical Model and Concept Collage" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-7.png" alt="Masked Tower Post-Grenfell Anonymity Study" className="gallery-square" />
+                <div className="gallery-paragraph style-paragraph">
+                  Extending Lacaton & Vassal's PLUS method vertically, a self-supporting perimeter zone wraps Bray Tower in four-storey shared wintergardens and a rooftop "Living Room in the Sky". Demounted apartment windows are reused as operable internal partitions inside a bio-polyethylene double skin. Passive solar gain and seasonal stack ventilation reduce annual heating demand from 74.4 to 58.9 kWh/m².
+                </div>
+                <MediaImage src="/chalcots-8.png" alt="Initial Proposal Sectional Sketch Axonometric" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-9.png" alt="Exploded Four-Tier Perimeter Wintergarden Program Isometric" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-10.png" alt="Wintergarden Cross-Views Cutaway Isometric" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-11.png" alt="Proposed Retrofitted Residential Unit Floor Plans" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-12.jpg" alt="Four-Storey Wintergarden Winter Daylight Render" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-13.png" alt="Seasonal Stack Ventilation and Double-Skin Thermal Section" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-14.png" alt="Salvaged Window Facade Patch and Inhabited Elevation" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Coinciding structural grids tie a new exoskeleton of CHS/UC columns, IPE/HEB beams, and composite steel-concrete decks (2 kN/m² residential, 4 kN/m² communal) directly into the existing concrete armature. Gravity loads transfer through perimeter columns and transfer beams, while lateral wind loads pass back to the original central shear core via standardised fin-plate joints, J-pins, and perimeter slab-to-slab shear keys.
+                </div>
+                <MediaImage src="/chalcots-15.png" alt="Structural Exoskeleton Frame and Coinciding Slab Grid Hierarchy" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/chalcots-16.png" alt="Lateral Stability Fin-Plate, Shear Key and J-Pin Joint Details" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
               </div>
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
