@@ -418,13 +418,25 @@ function App() {
           </div>
 
           <div className="cv-grid">
-            <div className="style-date"></div>
+            <div className="style-date">2014</div>
             <div>
               <div className="style-role-title">GCSE & A-LEVEL</div>
               <div className="style-employee">University College School (UCS)</div>
               
               <div className="gallery-scroll">
-                <div className="gallery-paragraph style-paragraph"></div>
+                <div className="gallery-paragraph style-paragraph">
+                  Tasked at school with making a plywood fruit bowl, I asked why picking fruit from a tree is more satisfying than taking it from a bowl. Breaking the act down into resistance, snap, and recoil led to a birch-plywood dodecahedron strung with tensioned bungee cord.
+                </div>
+                <MediaVideo src="/fruitbowl-1.mp4" className="gallery-landscape" />
+                <MediaImage src="/fruitbowl-2.png" alt="Fruit Bowl Sketch Analysing Fruit Picking Experience" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/fruitbowl-3.png" alt="Fruit Bowl Sketch Analysing Fruit Bowl Experience" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/fruitbowl-4.jpg" alt="Fruit Bowl Finished Three Quarter View" className="gallery-square" />
+                <MediaImage src="/fruitbowl-5.jpg" alt="Fruit Bowl Elastic Aperture Stretch" className="gallery-square" />
+                <MediaImage src="/fruitbowl-6.jpg" alt="Fruit Bowl Shaking Sequence" className="gallery-landscape" style={{ flex: '0 0 1110px', width: '1110px', height: '278px' }} />
+                <MediaImage src="/fruitbowl-7.jpg" alt="Fruit Bowl Finished Top View" className="gallery-square" />
+                <MediaImage src="/fruitbowl-8.jpg" alt="Fruit Bowl Hanging Position" className="gallery-square" />
+                <MediaImage src="/fruitbowl-9.jpg" alt="Fruit Bowl In Sunlight" className="gallery-square" />
+                <MediaImage src="/fruitbowl-10.jpg" alt="Fruit Bowl Plywood Frame Assembly" className="gallery-square" />
               </div>
             </div>
           </div>
