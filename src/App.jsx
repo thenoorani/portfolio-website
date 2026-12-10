@@ -282,6 +282,7 @@ function App() {
             </div>
           </div>
 
+          {/* Hidden for future restoration: Cut Out Pipeline
           <div className="cv-grid">
             <div className="style-date">June 2026</div>
             <div>
@@ -307,6 +308,7 @@ function App() {
               </div>
             </div>
           </div>
+          */}
 
           <div className="cv-grid">
             <div className="style-date">March 2026</div>
@@ -433,10 +435,6 @@ function App() {
                 <MediaImage src="/fruitbowl-4.jpg" alt="Fruit Bowl Finished Three Quarter View" className="gallery-square" />
                 <MediaImage src="/fruitbowl-5.jpg" alt="Fruit Bowl Elastic Aperture Stretch" className="gallery-square" />
                 <MediaImage src="/fruitbowl-6.jpg" alt="Fruit Bowl Shaking Sequence" className="gallery-landscape" style={{ flex: '0 0 1110px', width: '1110px', height: '278px' }} />
-                <MediaImage src="/fruitbowl-7.jpg" alt="Fruit Bowl Finished Top View" className="gallery-square" />
-                <MediaImage src="/fruitbowl-8.jpg" alt="Fruit Bowl Hanging Position" className="gallery-square" />
-                <MediaImage src="/fruitbowl-9.jpg" alt="Fruit Bowl In Sunlight" className="gallery-square" />
-                <MediaImage src="/fruitbowl-10.jpg" alt="Fruit Bowl Plywood Frame Assembly" className="gallery-square" />
               </div>
             </div>
           </div>
