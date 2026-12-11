@@ -152,7 +152,59 @@ a:hover {
   object-fit: cover;
 }
 
+/* Collapsible CV Toggle & Dropdown */
+.cv-toggle-btn {
+  font-family: "HelveticaNeue-Thin", "Helvetica Neue Thin", "Helvetica Neue", sans-serif;
+  font-weight: 200;
+  font-size: 18px;
+  line-height: var(--baseline);
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  width: fit-content;
+  transition: opacity 0.2s ease;
+}
+.cv-toggle-btn:hover {
+  opacity: 0.6;
+}
 
+.cv-dropdown {
+  margin-top: 24px;
+  padding-top: 36px;
+  padding-bottom: 12px;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.cv-dropdown-group {
+  margin-bottom: 36px;
+}
+.cv-dropdown-group:last-child {
+  margin-bottom: 12px;
+}
+
+.cv-dropdown-content {
+  max-width: 638px;
+}
+
+.cv-summary {
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: var(--baseline);
+  text-align: left;
+}
+
+.cv-meta {
+  font-family: "HelveticaNeue-Thin", "Helvetica Neue Thin", "Helvetica Neue", sans-serif;
+  font-weight: 200;
+  font-size: 18px;
+  line-height: var(--baseline);
+  color: #666;
+}
 
 @media (max-width: 712px) {
   :root {
