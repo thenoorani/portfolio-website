@@ -159,22 +159,42 @@ function App() {
             <div>
               <div className="style-role-title">Co-Founder & AI Engineer</div>
               <div className="style-employee">Peace4</div>
-              
+
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
-                  Co-founded with Cosimo de Barry, Peace4 is a city guide for London. It focuses on aggregating and curating the "long tail" of the city's cultural life, with the aim of helping young people explore slightly alternative and rewarding experiences.
+                  Co-founded with Cosimo de Barry (active work-in-progress), Peace4 is a daily London cultural broadsheet focused on the "long tail" of independent cinema and alternative city life. Inspired by 1970s Yellow Pages classifieds, film pressbooks, and underground weeklies like The Village Voice, it pairs archival print craft with an autonomous editorial pipeline.
                 </div>
+                <MediaImage src="/peace4-r1-01-broadsheet-dec09.png" alt="Peace4 Live Daily Broadsheet Double Spread Dec 09" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r1-02-broadsheet-dec05.png" alt="Peace4 Daily Broadsheet Double Spread Dec 05" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <a href="https://www.peace4.love" target="_blank" rel="noreferrer" className="gallery-paragraph style-paragraph" style={{ display: 'block' }}>
+                  The identity pairs tactile ink with vector precision: a hand-drawn Peace+4 mark, daily redrawn SVG Bézier UI symbols, and a 40-face vintage display catalog matched via pgvector vibe routing. Each dawn issue compiles into a 2160×1440 web sheet and twin 4:5 mobile panes subtly baked onto 300 DPI archival paper scans (live WIP at peace4.love ↗).
+                </a>
+                <MediaImage src="/peace4-r1-03-branding-and-inspiration.png" alt="Peace4 Archival Print Inspiration, Hand-Inked Mark and Daily Symbol Redraws" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r1-04-mobile-pane-dec05.png" alt="Peace4 4:5 Mobile Broadsheet Pane Output" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/peace4-r1-05-paper-bake-loupes.png" alt="2.0x Archival Paper Texture Bake Comparison Loupes" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
               </div>
+
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
-                  Peace4 can also be understood as an agentic organisation; its real-life analogue being The Village Voice, LA Weekly or Time Out. Peace4 has been structured as a directed acyclic graph, with four stages: Data Ingestion, Curation, Composition, Distribution + Maintenance. Human-in-the-loop has been implemented at critical junctures.
+                  Peace4 is designed as an agentic organisation steered at the periphery. Rather than putting humans inside repetitive daily data entry, morning scouts, 21-rule taste valuation, and a 3-agent LangGraph newsroom (Curator, Copywriter, Typesetter) run autonomously while editors steer taste rules, Are.na boards, voice prompts, and pre-dawn proofs.
                 </div>
+                <MediaImage src="/peace4-r2-01-agentic-periphery.png" alt="Peace4 Agentic Organisation Steered at the Periphery Diagram" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Domain-Driven Design keeps those worlds strictly decoupled across TypeScript and Python: Catalogue owns cultural supply and ranking; Publication owns the brief and 14-day cooldown memory; Archive preserves visual lineage; and a domain-blind Graphic compiler packs 336px columns by opaque slot ID—knowing nothing of films, venues, or prices.
+                </div>
+                <MediaImage src="/peace4-r2-02-bounded-contexts.png" alt="Peace4 Bounded Contexts and Information Refusals Diagram" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r2-03-software-architecture.png" alt="Peace4 Hexagonal Write Core, Thin CQRS and Four-ID Threading Diagram" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
               </div>
+
               <div className="gallery-scroll">
-                <div className="gallery-paragraph style-paragraph"></div>
-              </div>
-              <div className="gallery-scroll">
-                <div className="gallery-paragraph style-paragraph"></div>
+                <div className="gallery-paragraph style-paragraph">
+                  A passcode-gated Next.js control plane exposes every peripheral steering lever without leaking operator state into the public broadsheet: a cross-context Company thread, an Are.na v3 visual archive and CIE Lab / vtracer image workshop, a live 21-rule screening score inspector, and a split Prompt Registry with locked runtime tool contracts.
+                </div>
+                <MediaImage src="/peace4-r3-01-ui-main-thread.png" alt="Peace4 Operator Control Plane Main Thread UI" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r3-02-ui-visual-archive.png" alt="Peace4 Context Visual Archive Are.na Index UI" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r3-03-ui-image-workshop.png" alt="Peace4 Image Workshop CIE Lab and Vector Tool UI" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r3-04-ui-event-ranking.png" alt="Peace4 Ingestion 21-Rule Event Ranking Inspector UI" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/peace4-r3-05-ui-prompt-registry.png" alt="Peace4 Stage 3 Split Prompt Registry UI" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
               </div>
             </div>
           </div>
@@ -322,6 +342,58 @@ function App() {
           <div className="cv-grid">
             <div></div>
             <h2 className="style-section-title">Personal Work</h2>
+          </div>
+
+          <div className="cv-grid">
+            <div className="style-date">Dec 2026</div>
+            <div>
+              <div className="style-role-title">Disentangled Pose & Expression Transfer</div>
+              <div className="style-employee">Study · WIP</div>
+
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  An active WIP study into transferring subtle bodily posture, hand contact, and facial affect onto stylized characters in FLUX.2-dev without leaking donor bone structure or clothing. Starting from 563 Renaissance paintings, I isolated 113 restrained Madonna poses as identity-free 3D cranial gimbals—cutting head-roll error 3.4× (5.7°) with zero donor bleed.
+                </div>
+                <MediaImage src="/pose-study-01-madonna-skeletons.png" alt="113 Curated Madonna Cranial Gaze Skeletons" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/pose-study-02-pipeline-diagram.png" alt="Double-Bottleneck Pose and Facial Expression Architecture Diagram" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Extending to full-body rigs revealed a proportional mismatch: neutral 7.5-head skeletons elongated stylized 6.6-head characters and missed self-contact. Fitting target-proportioned 3D character dummies (with 3D ear proxies and Z-buffered object boxes) rendered as camera-space surface normals raised limb cosine similarity to 0.992 across 24 H100 transfers.
+                </div>
+                <MediaImage src="/pose-study-03-foreshortening-dummy.png" alt="3D Limb Foreshortening and Target Character Dummy Fitting Diagram" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/pose-study-04-representations-6way.png" alt="Six Conditioning Representations: Bleed, Foreshortening, Dummy Shape and Object Proxy" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/pose-study-05-pose-ablation-master.png" alt="24-Render FLUX.2-dev Pose Conditioning Ablation Matrix" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  For facial expression, raw 478-point landmark contours leaked donor jawlines, while minimalist vector curves dropped micro-muscles. Rendering feathered SMIRK/FLAME interior expression normal patches onto a neutral sphere preserved 0.359 ArcFace identity (2.9° roll MAE). Phase 2—training dedicated control-path LoRA experts—remains in progress.
+                </div>
+                <MediaImage src="/pose-study-06-expression-normals-matrix.png" alt="18-Render Facial Expression Extraction Matrix with SMIRK FLAME Interior Normals" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+              </div>
+            </div>
+          </div>
+
+          <div className="cv-grid">
+            <div className="style-date">Nov 2026</div>
+            <div>
+              <div className="style-role-title">Charlie Mensuel FLUX.2 LoRA Pipeline</div>
+              <div className="style-employee">Study · WIP</div>
+
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  An active WIP study building an automated print-to-LoRA pipeline from 120 archival issues of Charlie Mensuel (8,188 pages). Using spatially normalized CIE Lab stroke networks, halftone fusion, 4-side multi-hypothesis RANSAC rectification (90° ± 4°), and Euler-hole text rejection, the extractor isolated 43,942 clean monochrome panels.
+                </div>
+                <MediaImage src="/charlie-lora-01-archival-cutouts.png" alt="Charlie Mensuel Archival Panel Extraction and Speech-Balloon Isolation" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/charlie-lora-02-pipeline-diagram.png" alt="Automated Print-to-LoRA Pipeline and Corpus Flow Diagram" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Training directly on comic panels caused captions and weights to entangle pen craft with garbled French speech balloons. I built an Apple Silicon Vision OCR + paper-color bubble whiteout pass before local VLM captioning, stripped medium adjectives via regex, and applied 0.1 loss masks over balloon regions so trigger tokens absorb pure ink style.
+                </div>
+                <MediaImage src="/charlie-lora-03-cohorts-matrix.png" alt="Controlled FLUX.2-dev Rank-32 LoRA Cohorts Comparison" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/charlie-lora-04-clearbrush-render.png" alt="FLUX.2-dev chrl_clearbrush LoRA Reference Render" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Clustering the corpus into eight graphic registers—from clear sable brush (chrl_clearbrush) and Crepax-era screentone to woodcut noir, crosshatching, and surrealist pen stippling—I trained eight rank-32 FLUX.2-dev LoRAs on Modal H100s. Integrating automatic cohort induction into Peace4's visual archive remains active work-in-progress.
+                </div>
+                <MediaImage src="/charlie-lora-05-noirhatch-render.png" alt="FLUX.2-dev chrl_noirhatch LoRA Reference Render" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/charlie-lora-06-stipple-render.png" alt="FLUX.2-dev chrl_stipple LoRA Text-to-Image Render" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+              </div>
+            </div>
           </div>
 
           <div className="cv-grid">
