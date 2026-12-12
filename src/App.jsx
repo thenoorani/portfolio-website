@@ -376,7 +376,7 @@ function App() {
 
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
-                  Sexual dimorphism is the physical gap between sexes—large in competitive "tournament" species like elephant seals, minimal in "pair-bonding" species like gibbons. This project began with the thesis that visual culture acts as a social thermostat: cooperative eras converge (Mick Jagger & Twiggy; Akhenaten & Nefertiti), while competitive eras diverge (Arnold Schwarzenegger & Dolly Parton; Doryphoros & Venus de Milo).
+                  Sexual dimorphism is the physical gap between sexes—large in competitive "tournament" species like elephant seals, minimal in "pair-bonding" species like gibbons. This project began with the thesis that human aesthetic ideals follow the same logic: cooperative eras converge (Mick Jagger & Twiggy; Akhenaten & Nefertiti), while competitive eras diverge (Arnold Schwarzenegger & Dolly Parton; Doryphoros & Venus de Milo).
                 </div>
                 <MediaImage src="/cultural-dimorphism-pair-1.png" alt="1960s Europe Cooperative Pair: Mick Jagger and Twiggy" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
                 <MediaImage src="/cultural-dimorphism-pair-2.png" alt="1980s Reagan US Competitive Pair: Arnold Schwarzenegger and Dolly Parton" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
