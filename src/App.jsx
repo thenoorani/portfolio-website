@@ -78,6 +78,20 @@ function App() {
     };
   }, [fullScreenMedia]);
 
+  useEffect(() => {
+    if (!isCvOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsCvOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCvOpen]);
+
   const uiScale = 1 / Math.max(0.25, modalViewport.scale || 1);
 
   const MediaImage = ({ src, alt, className, style }) => (
@@ -131,12 +145,12 @@ function App() {
           <div className="cv-grid">
             <div></div>
             <div>
-              <div className="gallery-scroll" style={{ marginTop: 0, ...(isCvOpen ? { minHeight: 'auto' } : {}) }}>
-                <div className="gallery-paragraph style-paragraph" style={isCvOpen ? { minHeight: 'auto' } : undefined}>
+              <div className="gallery-scroll" style={{ marginTop: 0 }}>
+                <div className="gallery-paragraph style-paragraph">
                   Multi-disciplinary creative based in London. Specializing in spatial design, engineering, and media production.
                 </div>
                 {/* Contact block added as a second paragraph in Bio */}
-                <div className="gallery-paragraph style-paragraph" style={isCvOpen ? { minHeight: 'auto' } : undefined}>
+                <div className="gallery-paragraph style-paragraph">
                   <div className="style-contact">
                     <a href="mailto:victornoorani@gmail.com">victornoorani@gmail.com</a>
                     <a href="https://linkedin.com">linkedIn</a>
@@ -144,237 +158,17 @@ function App() {
                     <button
                       type="button"
                       className="cv-toggle-btn"
-                      onClick={() => setIsCvOpen((prev) => !prev)}
+                      onClick={() => setIsCvOpen(true)}
+                      aria-haspopup="dialog"
                       aria-expanded={isCvOpen}
                     >
-                      CV {isCvOpen ? '↑' : '↓'}
+                      CV
                     </button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-
-          {isCvOpen && (
-            <div className="cv-dropdown">
-              <div className="cv-grid">
-                <div></div>
-                <div className="cv-meta">London, UK · Citizenship: British, Danish, Canadian</div>
-              </div>
-
-              <div className="cv-dropdown-group">
-                <div className="cv-grid">
-                  <div></div>
-                  <div className="style-section-title">Experience</div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Oct 2026 –<br/>Ongoing</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">AI Optimisation Engineer (Placement)</span>{' '}
-                      <span className="style-employee">· TurinTech, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      On-device LLM agent benchmarking and Pareto optimisation across llama.cpp, Metal, and Core ML on iOS.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Sep 2026 –<br/>Ongoing</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">AI Consultant</span>{' '}
-                      <span className="style-employee">· 7Ridge, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      AI readiness audit, vendor evaluation, and enterprise domain modelling for a private capital firm.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">June 2026 –<br/>Ongoing</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Founder & Lead AI Engineer</span>{' '}
-                      <span className="style-employee">· Peace4, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      Autonomous cultural publication: daily Modal/PostgreSQL pipeline across 40 cinemas, vector typography, and diffusion LoRAs.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">July 2026 –<br/>Aug 2026</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Lead Spatial Design</span>{' '}
-                      <span className="style-employee">· Freelance, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      End-to-end spatial design and installation for Nike ARENA and Erykah Badu × NTS.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Dec 2025 –<br/>Feb 2026</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Research & Coordination Assistant</span>{' '}
-                      <span className="style-employee">· Attia & Co, Remote</span>
-                    </div>
-                    <div className="cv-summary">
-                      Capital structure and public positioning research for founders.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Oct 2023 –<br/>Oct 2025</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Assistant Structural Engineer</span>{' '}
-                      <span className="style-employee">· Foster + Partners, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      Stage 4 structural delivery, ETABS FEA data pipelines, and BIM coordination on Poland's CPK Airport.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Jan 2020 –<br/>Jan 2021</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Music Promo Video Director</span>{' '}
-                      <span className="style-employee">· Freelance, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      Co-directed and produced major-label music videos for Epic and Atlantic Records (50+ crew).
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="cv-dropdown-group">
-                <div className="cv-grid">
-                  <div></div>
-                  <div className="style-section-title">Awards & Speaking</div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">April 2026</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <a href="https://theodi.org/news-and-events/blog/solid-symposium-hackathon/" target="_blank" rel="noreferrer">
-                        <span className="style-role-title">1st Place — Solid Hackathon ↗</span>
-                      </a>{' '}
-                      <span className="style-employee">· Open Data Institute, London</span>
-                    </div>
-                    <div className="cv-summary">
-                      Built Bunbury, a peer-to-peer calling card platform on the decentralised Solid protocol.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Jan 2026</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Panelist</span>{' '}
-                      <span className="style-employee">· Political Tech Conference, Berlin</span>
-                    </div>
-                    <div className="cv-summary">
-                      The Role of Social Media Influencers in Contemporary Politics.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="cv-dropdown-group">
-                <div className="cv-grid">
-                  <div></div>
-                  <div className="style-section-title">Education</div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">2018 –<br/>2023</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">MEng Engineering & Architectural Design (2:1)</span>{' '}
-                      <span className="style-employee">· The Bartlett, UCL</span>
-                    </div>
-                    <div className="cv-summary">
-                      1st-Class dissertation in numerical simulation of epoxy-tied pre-tensioned stone structures.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">2025</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Professional Development</span>{' '}
-                      <span className="style-employee">· Imperial College London & LSE</span>
-                    </div>
-                    <div className="cv-summary">
-                      Machine Learning & AI (Imperial); Real Estate Finance & Economics (LSE).
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">2014 –<br/>2018</div>
-                  <div className="cv-dropdown-content">
-                    <div>
-                      <span className="style-role-title">Secondary Education</span>{' '}
-                      <span className="style-employee">· University College School (UCS)</span>
-                    </div>
-                    <div className="cv-summary">
-                      A-Levels: Mathematics (A*), Physics (A*), Design & Technology (A), Further Maths (AS: A).
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="cv-dropdown-group">
-                <div className="cv-grid">
-                  <div></div>
-                  <div className="style-section-title">Skills</div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Languages</div>
-                  <div className="cv-dropdown-content cv-summary">Python, TypeScript, SQL, MATLAB</div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">AI & Agents</div>
-                  <div className="cv-dropdown-content cv-summary">
-                    Multi-Agent Systems, Structured Outputs (Zod/Pydantic), RAG / Vector Search, MCP, ComfyUI, llama.cpp, Quantisation
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Backend & Cloud</div>
-                  <div className="cv-dropdown-content cv-summary">
-                    PostgreSQL, Drizzle ORM, Modal, Playwright, React, Cloudflare R2
-                  </div>
-                </div>
-
-                <div className="cv-grid">
-                  <div className="style-date">Design & CAD</div>
-                  <div className="cv-dropdown-content cv-summary">
-                    Rhino, Grasshopper, Blender, InDesign, Photoshop, Illustrator
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
         </section>
 
         {/* PROFESSIONAL EXPERIENCE */}
@@ -798,11 +592,27 @@ function App() {
               
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
-                  My interdisciplinary master's degree combined architecture, environmental, and structural engineering. The most demanding projects began with fuzzy, ambiguous briefs that required synthesizing all three disciplines. Because design problems are inherently under-defined, offering infinite valid solutions and countless variables to optimize, success required exploring broadly to develop a distinct perspective.
+                  My final-year dissertation investigated fire failure in epoxy-tied pre-tensioned natural stone—a low-carbon alternative to concrete piloted by Sebastian and Webb. Embedding a tensioned steel strand in cured epoxy removes end anchor plates, but epoxy loses ~90% of its shear strength past its 55–65°C glass transition (Tg), risking debonding or flame exposure via thermal cracking.
                 </div>
+                <MediaImage src="/dissertation-1-pretension-procedure.png" alt="Pre-Tensioned Stone Construction Procedure" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/dissertation-2-problem-setup.png" alt="Axisymmetric Stone Cylinder Problem Setup" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
                 <div className="gallery-paragraph style-paragraph">
-                  Once that perspective was established one would impose rigorous logical constraints, formalise the messy problem space, and build a structural argument to defend the final proposal.
+                  To compare limestone, marble, sandstone, and granite under two hours of standard ISO fire, I built a MATLAB solver coupling 2D transient thermal FEA with analytical plane-strain hoop and radial stress equations. Sweeping cylinder radius from 30 to 410 mm around a 10 mm core, the model incorporates temperature-dependent conductivity, heat capacity, and thermal expansion.
                 </div>
+                <MediaImage src="/dissertation-3-fea-mesh.png" alt="MATLAB 2D Triangular Finite Element Mesh" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <MediaImage src="/dissertation-4-thermal-field.png" alt="MATLAB 2D Temperature Distribution at 120 Minutes" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Taking Tg = 60°C as the debonding threshold over a 120-minute fire, limestone requires the least minimum cover at 178 mm, followed by marble (257 mm), sandstone (294 mm), and granite (305 mm). Measured by structural weight per square metre, lower-density sandstone outperforms denser marble, while granite requires nearly twice the insulating mass of limestone.
+                </div>
+                <MediaImage src="/dissertation-5-core-temp-cover.png" alt="Core Temperature vs Cover at 120 Minutes with Epoxy Tg Threshold" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/dissertation-6-cover-weight.png" alt="Weight of Required Minimum Cover vs Fire Time" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Stress contours at each stone's 120-minute cover reveal tensile hoop cracking across 75–80% of the radius and surface crushing within 15 minutes, driven by mineral transitions—limestone's &gt;800°C carbonate decomposition reverses stress, while granite oscillates violently near quartz's 573°C inversion. Linear elastic assumptions bound these peaks, pointing to nonlinear fracture models for future work.
+                </div>
+                <MediaImage src="/dissertation-7-limestone-stresses.png" alt="Limestone Hoop and Radial Thermal Stress Contours" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/dissertation-8-granite-stresses.png" alt="Granite Hoop and Radial Thermal Stress Contours" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/dissertation-9-spalling-depth.png" alt="Compressive Spalling Depth Over Time Across Four Stones" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaPdf src="/dissertation.pdf" thumbnailSrc="/dissertation-thumb.jpg" alt="Dissertation Document" className="gallery-square" />
               </div>
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
@@ -830,12 +640,6 @@ function App() {
                 </div>
                 <MediaImage src="/chalcots-15.png" alt="Structural Exoskeleton Frame and Coinciding Slab Grid Hierarchy" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
                 <MediaImage src="/chalcots-16.png" alt="Lateral Stability Fin-Plate, Shear Key and J-Pin Joint Details" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
-              </div>
-              <div className="gallery-scroll">
-                <div className="gallery-paragraph style-paragraph">
-                  Throughout my architectural education I gravitated towards computational tools and programatic problem solving over traditional design methods. This culminated in my final year dissertation in which I used advanced numerical simulations to predict failure in epoxy-tied pre-tensioned structures under thermal stress.
-                </div>
-                <MediaPdf src="/dissertation.pdf" thumbnailSrc="/dissertation-thumb.jpg" alt="Dissertation Document" className="gallery-square" />
               </div>
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
@@ -938,6 +742,246 @@ function App() {
         </section>
 
       </main>
+
+      {/* FULL PAGE CV OVERLAY */}
+      {isCvOpen && (
+        <div
+          className="cv-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Curriculum Vitae"
+        >
+          <button
+            type="button"
+            className="cv-close-btn"
+            onClick={() => setIsCvOpen(false)}
+            aria-label="Close CV"
+          >
+            &times;
+          </button>
+          <div className="page-container cv-overlay-inner">
+            <div className="cv-grid cv-overlay-header">
+              <div></div>
+              <div>
+                <div className="style-section-title">Victor Noorani — CV</div>
+                <div className="cv-meta">London, UK · Citizenship: British, Danish, Canadian</div>
+              </div>
+            </div>
+
+            <div className="cv-dropdown-group">
+              <div className="cv-grid">
+                <div></div>
+                <div className="style-section-title">Experience</div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Oct 2026 –<br/>Ongoing</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">AI Optimisation Engineer (Placement)</span>{' '}
+                    <span className="style-employee">· TurinTech, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    On-device LLM agent benchmarking and Pareto optimisation across llama.cpp, Metal, and Core ML on iOS.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Sep 2026 –<br/>Ongoing</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">AI Consultant</span>{' '}
+                    <span className="style-employee">· 7Ridge, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    AI readiness audit, vendor evaluation, and enterprise domain modelling for a private capital firm.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">June 2026 –<br/>Ongoing</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Founder & Lead AI Engineer</span>{' '}
+                    <span className="style-employee">· Peace4, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    Autonomous cultural publication: daily Modal/PostgreSQL pipeline across 40 cinemas, vector typography, and diffusion LoRAs.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">July 2026 –<br/>Aug 2026</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Lead Spatial Design</span>{' '}
+                    <span className="style-employee">· Freelance, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    End-to-end spatial design and installation for Nike ARENA and Erykah Badu × NTS.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Dec 2025 –<br/>Feb 2026</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Research & Coordination Assistant</span>{' '}
+                    <span className="style-employee">· Attia & Co, Remote</span>
+                  </div>
+                  <div className="cv-summary">
+                    Capital structure and public positioning research for founders.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Oct 2023 –<br/>Oct 2025</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Assistant Structural Engineer</span>{' '}
+                    <span className="style-employee">· Foster + Partners, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    Stage 4 structural delivery, ETABS FEA data pipelines, and BIM coordination on Poland's CPK Airport.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Jan 2020 –<br/>Jan 2021</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Music Promo Video Director</span>{' '}
+                    <span className="style-employee">· Freelance, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    Co-directed and produced major-label music videos for Epic and Atlantic Records (50+ crew).
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="cv-dropdown-group">
+              <div className="cv-grid">
+                <div></div>
+                <div className="style-section-title">Awards & Speaking</div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">April 2026</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <a href="https://theodi.org/news-and-events/blog/solid-symposium-hackathon/" target="_blank" rel="noreferrer">
+                      <span className="style-role-title">1st Place — Solid Hackathon ↗</span>
+                    </a>{' '}
+                    <span className="style-employee">· Open Data Institute, London</span>
+                  </div>
+                  <div className="cv-summary">
+                    Built Bunbury, a peer-to-peer calling card platform on the decentralised Solid protocol.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Jan 2026</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Panelist</span>{' '}
+                    <span className="style-employee">· Political Tech Conference, Berlin</span>
+                  </div>
+                  <div className="cv-summary">
+                    The Role of Social Media Influencers in Contemporary Politics.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="cv-dropdown-group">
+              <div className="cv-grid">
+                <div></div>
+                <div className="style-section-title">Education</div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">2018 –<br/>2023</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">MEng Engineering & Architectural Design (2:1)</span>{' '}
+                    <span className="style-employee">· The Bartlett, UCL</span>
+                  </div>
+                  <div className="cv-summary">
+                    1st-Class dissertation in numerical simulation of epoxy-tied pre-tensioned stone structures.
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">2025</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Professional Development</span>{' '}
+                    <span className="style-employee">· Imperial College London & LSE</span>
+                  </div>
+                  <div className="cv-summary">
+                    Machine Learning & AI (Imperial); Real Estate Finance & Economics (LSE).
+                  </div>
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">2014 –<br/>2018</div>
+                <div className="cv-dropdown-content">
+                  <div>
+                    <span className="style-role-title">Secondary Education</span>{' '}
+                    <span className="style-employee">· University College School (UCS)</span>
+                  </div>
+                  <div className="cv-summary">
+                    A-Levels: Mathematics (A*), Physics (A*), Design & Technology (A), Further Maths (AS: A).
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="cv-dropdown-group">
+              <div className="cv-grid">
+                <div></div>
+                <div className="style-section-title">Skills</div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Languages</div>
+                <div className="cv-dropdown-content cv-summary">Python, TypeScript, SQL, MATLAB</div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">AI & Agents</div>
+                <div className="cv-dropdown-content cv-summary">
+                  Multi-Agent Systems, Structured Outputs (Zod/Pydantic), RAG / Vector Search, MCP, ComfyUI, llama.cpp, Quantisation
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Backend & Cloud</div>
+                <div className="cv-dropdown-content cv-summary">
+                  PostgreSQL, Drizzle ORM, Modal, Playwright, React, Cloudflare R2
+                </div>
+              </div>
+
+              <div className="cv-grid">
+                <div className="style-date">Design & CAD</div>
+                <div className="cv-dropdown-content cv-summary">
+                  Rhino, Grasshopper, Blender, InDesign, Photoshop, Illustrator
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* FULL SCREEN MODAL */}
       {fullScreenMedia && (
