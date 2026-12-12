@@ -582,6 +582,13 @@ function App() {
 
               <div className="gallery-scroll">
                 <div className="gallery-paragraph style-paragraph">
+                  Sexual dimorphism is the physical gap between sexes—large in competitive "tournament" species like elephant seals, minimal in "pair-bonding" species like gibbons. This project began with the thesis that visual culture acts as a social thermostat: cooperative eras converge (Mick Jagger & Twiggy; Akhenaten & Nefertiti), while competitive eras diverge (Arnold Schwarzenegger & Dolly Parton; Doryphoros & Venus de Milo).
+                </div>
+                <MediaImage src="/cultural-dimorphism-pair-1.png" alt="1960s Europe Cooperative Pair: Mick Jagger and Twiggy" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/cultural-dimorphism-pair-2.png" alt="1980s Reagan US Competitive Pair: Arnold Schwarzenegger and Dolly Parton" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/cultural-dimorphism-pair-3.png" alt="Amarna Egypt Cooperative Pair: Akhenaten and Nefertiti" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaImage src="/cultural-dimorphism-pair-4.png" alt="Classical Greece Competitive Pair: Doryphoros and Venus de Milo" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
                   Does societal competition exaggerate sexual dimorphism in visual culture? To test this, I built a cross-era dataset of 871 solo portraits and sculptures across 24 periods (1353 BCE–2026 CE), pairing competitive eras like 1980s Reagan US and 95–05 hip-hop with cooperative eras like 1960s Europe and 1990s indie.
                 </div>
                 <MediaImage src="/cultural-dimorphism-1.png" alt="Dimorphism Tuning Fork Across 24 Historical Periods" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
