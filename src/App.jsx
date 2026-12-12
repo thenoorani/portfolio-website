@@ -575,6 +575,30 @@ function App() {
           </div>
 
           <div className="cv-grid">
+            <div className="style-date">December 2026</div>
+            <div>
+              <div className="style-role-title">Cultural Sexual Dimorphism</div>
+              <div className="style-employee">Study</div>
+
+              <div className="gallery-scroll">
+                <div className="gallery-paragraph style-paragraph">
+                  Does societal competition exaggerate sexual dimorphism in visual culture? To test this, I built a cross-era dataset of 871 solo portraits and sculptures across 24 periods (1353 BCE–2026 CE), pairing competitive eras like 1980s Reagan US and 95–05 hip-hop with cooperative eras like 1960s Europe and 1990s indie.
+                </div>
+                <MediaImage src="/cultural-dimorphism-1.png" alt="Dimorphism Tuning Fork Across 24 Historical Periods" className="gallery-square" style={{ objectFit: 'contain', backgroundColor: 'white', width: '309px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Because raw embeddings conflate medium with body shape, I decomposed every figure into pure binary silhouettes, facial crops, and garment-only cutouts, then applied LEACE concept erasure to remove era, medium, and framing subspaces before testing across DINOv2, SigLIP, and CLIP.
+                </div>
+                <MediaImage src="/cultural-dimorphism-2.png" alt="Somatic vs Sartorial Disentanglement" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <div className="gallery-paragraph style-paragraph">
+                  Calibrated against an independent 16-figure synthetic yardstick across clay, marble, oil, and studio photography, pure silhouettes carry the within-stratum regime signal (p = 0.0004) while garment-only pixels vanish (p = 0.2856), isolating somatic exaggeration from period costume.
+                </div>
+                <MediaImage src="/cultural-dimorphism-3.png" alt="Generative Yardstick Calibration Across Media" className="gallery-landscape" style={{ objectFit: 'contain', backgroundColor: 'white', width: '473px', height: '278px' }} />
+                <MediaPdf src="/cultural-dimorphism-4.pdf" thumbnailSrc="/cultural-dimorphism-4-thumb.jpg" alt="Cultural Sexual Dimorphism Manuscript Draft" className="gallery-square" />
+              </div>
+            </div>
+          </div>
+
+          <div className="cv-grid">
             <div className="style-date">Dec 2026</div>
             <div>
               <div className="style-role-title">Disentangled Pose & Expression Transfer</div>
